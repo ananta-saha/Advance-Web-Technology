@@ -1,6 +1,7 @@
 
 import StudentCard from "./components/StudentCard"
 import StatBadge from "./components/StatBadge"
+import DashboardHeader from "./components/DashboardHeader"
 
 const stu1 = {
   name: "ANANTA SAHA",
@@ -45,7 +46,11 @@ const stu4 = {
 export default function App() {
   return (
     <>
-      <h1>Student Dashboard</h1>
+      <DashboardHeader
+        title="Student Dashboard"
+        tagline="Manage Your Academic Journey"
+      />
+
       <div style={{ display: "flex", gap: "10px" }}>
         <StatBadge label="Total Credits" value={148} />
         <StatBadge label="Average GPA" value={3.95} />
