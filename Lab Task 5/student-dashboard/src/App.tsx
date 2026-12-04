@@ -1,0 +1,67 @@
+
+import StudentCard from "./components/StudentCard"
+
+const stu1 = {
+  name: "ANANTA SAHA",
+  id: "23-54171-3.",
+  avatar: "/ananta.jpg",
+  gpa: 3.75,
+  major: "Software Engineer"
+}
+
+const stu2 = {
+  name: "MR. SAM",
+  id: "23-99890-1",
+  avatar: "https://i.pravatar.cc/150?img=12",
+  gpa: 4.00,
+  major: "Computer Science"
+}
+
+const stu3 = {
+  name: "MR. BUG",
+  id: "23-993889-2",
+  avatar: "https://i.pravatar.cc/150?img=13",
+  gpa: 3.50,
+  major: "Software Engineering"
+}
+
+const stu4 = {
+  name: "RAHIM AHMED",
+  id: "23-54172-3",
+  avatar: "https://i.pravatar.cc/150?img=14",
+  gpa: 3.60,
+  major: "Information Technology"
+}
+
+export default function App() {
+  return (
+    <>
+      <h1>Student Dashboard</h1>
+
+      <StudentCard
+        name={stu1.name}
+        id={stu1.id}
+        avatar={stu1.avatar}
+        gpa={stu1.gpa}
+        major={stu1.major} />
+      <StudentCard
+        name={stu2.name}
+        id={stu2.id}
+        avatar={stu2.avatar}
+        gpa={stu2.gpa}
+        major={stu2.major} />
+      <StudentCard
+        name={stu3.name}
+        id={stu3.id}
+        avatar={stu3.avatar}
+        gpa={stu3.gpa}
+        major={stu3.major} />
+      <StudentCard
+        name={stu4.name}
+        id={stu4.id}
+        avatar={stu4.avatar}
+        gpa={stu4.gpa}
+        major={stu4.major} />
+    </>
+  )
+}
