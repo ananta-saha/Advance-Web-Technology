@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import CourseTag from "./CourseTag";
+import StatBadge from "./StatBadge"
 
 interface StudentCardProps {
     name: string,
@@ -18,7 +19,7 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses }: S
                 <img src={avatar} alt={name} width="80" height="120" />
                 <p>Student Name: {name}</p>
                 <p>Student ID: {id}</p>
-                <p>GPA: {gpa}</p>
+                <StatBadge label="GPA" value={gpa} />
                 <p>Major: {major}</p>
 
                 <h4>Enrolled Courses:</h4>
