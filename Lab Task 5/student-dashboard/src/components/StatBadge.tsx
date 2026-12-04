@@ -38,7 +38,7 @@ export default function StatBadge({ label, value }: StatBadgeProps) {
     )
 }
 
-StatBadge.proptype = {
+StatBadge.propType = {
     label: PropTypes.string.isRequired,
     value: PropTypes.oneOfType([
         PropTypes.string,
