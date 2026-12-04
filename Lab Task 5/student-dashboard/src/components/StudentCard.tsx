@@ -35,7 +35,7 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses }: S
     )
 }
 
-StudentCard.proptypes = {
+StudentCard.propTypes = {
     name: PropTypes.string.isRequired,
     id: PropTypes.string.isRequired,
     avatar: PropTypes.string.isRequired,
