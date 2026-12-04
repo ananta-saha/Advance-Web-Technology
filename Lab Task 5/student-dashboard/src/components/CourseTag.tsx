@@ -22,7 +22,7 @@ export default function CourseTag({ courseName, color }: CoureseTagProps) {
     )
 }
 
-CourseTag.proptypes = {
+CourseTag.propTypes = {
     courseName: PropTypes.string.isRequired,
     color: PropTypes.string.isRequired
 }
