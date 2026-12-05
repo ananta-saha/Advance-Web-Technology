@@ -10,9 +10,13 @@ interface StudentCardProps {
     major: string,
 
     courses: string[]
+
+    isFavorite: boolean,
+    onToggleFavorite: () => void
 }
 
-export default function StudentCard({ name, id, avatar, gpa, major, courses }: StudentCardProps) {
+export default function StudentCard({ name, id, avatar, gpa, major, courses, isFavorite, onToggleFavorite }: StudentCardProps) {
+
     return (
         <>
             <div className="student-card">
@@ -21,6 +25,10 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses }: S
                 <p>Student ID: {id}</p>
                 <StatBadge label="GPA" value={gpa} />
                 <p>Major: {major}</p>
+
+                <button onClick={onToggleFavorite}>
+                    {isFavorite ? "❤️ Favorite" : "♡ Add Favorite"}
+                </button>
 
                 <h4>Enrolled Courses:</h4>
                 {courses.map((course, index) => (

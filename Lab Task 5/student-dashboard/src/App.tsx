@@ -51,6 +51,7 @@ export default function App() {
   let [students, setStudents] = useState<any[]>([])
   let [loading, setLoading] = useState<boolean>(true)
   let [query, setQuery] = useState<string>("")
+  let [favorites, setFavorites] = useState<string[]>([])
 
   useEffect(() => {
     setTimeout(() => {
@@ -78,6 +79,7 @@ export default function App() {
       <DashboardHeader
         title="Student Dashboard"
         tagline="Manage Your Academic Journey"
+        totalFavorites={favorites.length}
       />
 
       <SearchBar
@@ -99,6 +101,15 @@ export default function App() {
           gpa={student.gpa}
           major={student.major}
           courses={student.courses}
+
+          isFavorite={favorites.includes(student.id)}
+          onToggleFavorite={() => {
+            if (favorites.includes(student.id)) {
+              setFavorites(favorites.filter((id) => id !== student.id))
+            } else {
+              setFavorites([...favorites, student.id])
+            }
+          }}
         />
       ))}
 

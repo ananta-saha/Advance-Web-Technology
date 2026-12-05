@@ -3,9 +3,10 @@ import PropTypes from "prop-types"
 interface DashboardHeaderProps {
     title: string,
     tagline: string
+    totalFavorites: number
 }
 
-export default function DashboardHeader({ title, tagline }: DashboardHeaderProps) {
+export default function DashboardHeader({ title, tagline, totalFavorites }: DashboardHeaderProps) {
     return (
         <>
 
@@ -24,6 +25,10 @@ export default function DashboardHeader({ title, tagline }: DashboardHeaderProps
                     marginBottom: "20px"
                 }}>
                     {tagline}
+                </p>
+
+                <p>
+                    ❤️ Total Favorites: {totalFavorites}
                 </p>
 
                 <nav style={{
