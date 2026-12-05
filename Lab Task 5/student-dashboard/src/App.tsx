@@ -61,7 +61,8 @@ export default function App() {
 
   let filteredStudents = students.filter((student) =>
     student.name.toLowerCase().includes(query.toLowerCase()) ||
-    student.major.toLowerCase().includes(query.toLowerCase()))
+    student.major.toLowerCase().includes(query.toLowerCase()) ||
+    student.id.toLowerCase().includes(query.toLowerCase()))
 
   if (loading) {
     return (
