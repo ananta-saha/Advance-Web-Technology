@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useContext } from "react"
 import { StudentContext } from "../context/StudentContext"
 
@@ -11,8 +11,10 @@ export default function AddStudentForm() {
 
     let context = useContext(StudentContext)
     let students = context.students
+    let setStudents = context.setStudents
 
     let [errors, setErrors] = useState<any>({})
+    let [success, setSuccess] = useState<boolean>(false)
 
     function validateForm() {
         let newErrors: any = {}
@@ -41,12 +43,49 @@ export default function AddStudentForm() {
         setErrors(newErrors)
         return Object.keys(newErrors).length === 0
     }
+
+    useEffect(() => {
+        if (success) {
+            setTimeout(() => {
+                setSuccess(false)
+            }, 3000)
+        }
+    }, [success])
+
+
+    function handleSubmit() {
+        if (validateForm()) {
+            let newStudent = {
+                name: name,
+                id: id,
+                avatar: "/ananta.jpg",
+                gpa: Number(gpa),
+                major: major,
+                courses: courses.split(",").map((course) => course.trim())
+            }
+            setStudents([...students, newStudent])
+            setSuccess(true)
+            setName("")
+            setId("")
+            setMajor("")
+            setGpa("")
+            setCourses("")
+            setErrors({})
+        }
+    }
+
     return (
         <div>
             <h2>Add New Student</h2>
+
+            {success && (
+                <p style={{ color: "green" }}>
+                    Student added successfully!
+                </p>
+            )}
             <form onSubmit={(e) => {
                 e.preventDefault()
-                validateForm()
+                handleSubmit()
             }}>
                 <input
                     type="text"
