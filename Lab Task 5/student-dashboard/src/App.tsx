@@ -5,6 +5,8 @@ import DashboardHeader from "./components/DashboardHeader"
 import { useEffect, useState } from "react"
 import SearchBar from "./components/SearchBar"
 import SortControls from "./components/SortControls"
+import { useContext } from "react"
+import { ThemeContext } from "./context/ThemeContext"
 
 
 const stu1 = {
@@ -49,6 +51,9 @@ const stu4 = {
 
 export default function App() {
 
+  let context = useContext(ThemeContext)
+  let theme = context.theme
+
   let [students, setStudents] = useState<any[]>([])
   let [loading, setLoading] = useState<boolean>(true)
   let [query, setQuery] = useState<string>("")
@@ -90,7 +95,13 @@ export default function App() {
   }
 
   return (
-    <>
+
+    <div style={{
+      backgroundColor: theme === "light" ? "white" : "#222",
+      color: theme === "light" ? "black" : "white",
+      minHeight: "100vh",
+      padding: "20px"
+    }}>
       <DashboardHeader
         title="Student Dashboard"
         tagline="Manage Your Academic Journey"
@@ -130,6 +141,6 @@ export default function App() {
         />
       ))}
 
-    </>
+    </div>
   )
 }

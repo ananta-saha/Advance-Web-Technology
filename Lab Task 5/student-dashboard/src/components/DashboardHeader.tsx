@@ -1,4 +1,6 @@
 import PropTypes from "prop-types"
+import { useContext } from "react"
+import { ThemeContext } from "../context/ThemeContext"
 
 interface DashboardHeaderProps {
     title: string,
@@ -7,6 +9,11 @@ interface DashboardHeaderProps {
 }
 
 export default function DashboardHeader({ title, tagline, totalFavorites }: DashboardHeaderProps) {
+
+    let context = useContext(ThemeContext)
+    let theme = context.theme
+    let toggleTheme = context.toggleTheme
+
     return (
         <>
 
@@ -30,6 +37,10 @@ export default function DashboardHeader({ title, tagline, totalFavorites }: Dash
                 <p>
                     ❤️ Total Favorites: {totalFavorites}
                 </p>
+
+                <button onClick={toggleTheme}>
+                    {theme === "light" ? "Dark Mode" : "Light Mode"}
+                </button>
 
                 <nav style={{
                     display: "flex",
