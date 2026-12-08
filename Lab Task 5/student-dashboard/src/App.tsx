@@ -2,11 +2,12 @@
 import StudentCard from "./components/StudentCard"
 import StatBadge from "./components/StatBadge"
 import DashboardHeader from "./components/DashboardHeader"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useContext } from "react"
 import SearchBar from "./components/SearchBar"
 import SortControls from "./components/SortControls"
-import { useContext } from "react"
 import { ThemeContext } from "./context/ThemeContext"
+import { StudentContext } from "./context/StudentContext"
+
 
 
 const stu1 = {
@@ -51,14 +52,21 @@ const stu4 = {
 
 export default function App() {
 
-  let context = useContext(ThemeContext)
-  let theme = context.theme
+  let themeContext = useContext(ThemeContext)
+  let theme = themeContext.theme
 
-  let [students, setStudents] = useState<any[]>([])
+  let context = useContext(StudentContext)
+
+  let students = context.students
+  let setStudents = context.setStudents
+
+  let query = context.query
+  let setQuery = context.setQuery
+
+  let favorites = context.favorites
+  let sortBy = context.sortBy
+
   let [loading, setLoading] = useState<boolean>(true)
-  let [query, setQuery] = useState<string>("")
-  let [favorites, setFavorites] = useState<string[]>([])
-  let [sortBy, setSortBy] = useState<string>("default")
 
   useEffect(() => {
     setTimeout(() => {
@@ -67,7 +75,7 @@ export default function App() {
     }, 1500)
   }, [])
 
-  let filteredStudents = students.filter((student) =>
+  let filteredStudents = students.filter((student: any) =>
     student.name.toLowerCase().includes(query.toLowerCase()) ||
     student.major.toLowerCase().includes(query.toLowerCase()) ||
     student.id.toLowerCase().includes(query.toLowerCase()))
@@ -108,12 +116,9 @@ export default function App() {
         totalFavorites={favorites.length}
       />
 
-      <SearchBar
-        query={query}
-        setQuery={setQuery}
-      />
+      <SearchBar />
 
-      <SortControls setSortBy={setSortBy} />
+      <SortControls />
 
       <div style={{ display: "flex", gap: "10px" }}>
         <StatBadge label="Total Credits" value={148} />
@@ -129,15 +134,6 @@ export default function App() {
           gpa={student.gpa}
           major={student.major}
           courses={student.courses}
-
-          isFavorite={favorites.includes(student.id)}
-          onToggleFavorite={() => {
-            if (favorites.includes(student.id)) {
-              setFavorites(favorites.filter((id) => id !== student.id))
-            } else {
-              setFavorites([...favorites, student.id])
-            }
-          }}
         />
       ))}
 

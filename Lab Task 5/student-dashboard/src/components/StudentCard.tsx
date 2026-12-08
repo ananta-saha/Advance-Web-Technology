@@ -1,6 +1,8 @@
 import PropTypes from "prop-types";
 import CourseTag from "./CourseTag";
 import StatBadge from "./StatBadge"
+import { useContext } from "react"
+import { StudentContext } from "../context/StudentContext"
 
 interface StudentCardProps {
     name: string,
@@ -8,14 +10,24 @@ interface StudentCardProps {
     avatar: string,
     gpa: number,
     major: string,
-
     courses: string[]
-
-    isFavorite: boolean,
-    onToggleFavorite: () => void
 }
 
-export default function StudentCard({ name, id, avatar, gpa, major, courses, isFavorite, onToggleFavorite }: StudentCardProps) {
+export default function StudentCard({ name, id, avatar, gpa, major, courses }: StudentCardProps) {
+
+    let context = useContext(StudentContext)
+    let favorites = context.favorites
+    let setFavorites = context.setFavorites
+    let isFavorite = favorites.includes(id)
+
+    function onToggleFavorite() {
+        if (isFavorite) {
+            setFavorites(favorites.filter((studentId: string) => studentId !== id))
+        }
+        else {
+            setFavorites([...favorites, id])
+        }
+    }
 
     return (
         <>
@@ -49,6 +61,5 @@ StudentCard.propTypes = {
     avatar: PropTypes.string.isRequired,
     gpa: PropTypes.number.isRequired,
     major: PropTypes.string.isRequired,
-
     courses: PropTypes.arrayOf(PropTypes.string).isRequired
 }

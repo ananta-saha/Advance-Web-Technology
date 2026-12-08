@@ -4,11 +4,14 @@ import './index.css'
 import App from './App.tsx'
 import './App.css'
 import ThemeProvider from "./context/ThemeContext"
+import StudentProvider from "./context/StudentContext"
 
 
 createRoot(document.getElementById('root')!).render(
   <ThemeProvider>
-    <App />
+    <StudentProvider>
+      <App />
+    </StudentProvider>
   </ThemeProvider>
 )
 
