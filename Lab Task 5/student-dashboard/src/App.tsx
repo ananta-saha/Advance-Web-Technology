@@ -7,6 +7,7 @@ import SearchBar from "./components/SearchBar"
 import SortControls from "./components/SortControls"
 import { ThemeContext } from "./context/ThemeContext"
 import { StudentContext } from "./context/StudentContext"
+import AddStudentForm from "./components/AddStudentForm"
 
 
 
@@ -115,6 +116,8 @@ export default function App() {
         tagline="Manage Your Academic Journey"
         totalFavorites={favorites.length}
       />
+
+      <AddStudentForm />
 
       <SearchBar />
 
