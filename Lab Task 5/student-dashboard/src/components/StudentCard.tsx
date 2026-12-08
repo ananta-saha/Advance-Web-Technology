@@ -20,6 +20,9 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses }: S
     let setFavorites = context.setFavorites
     let isFavorite = favorites.includes(id)
 
+    let students = context.students
+    let setStudents = context.setStudents
+
     function onToggleFavorite() {
         if (isFavorite) {
             setFavorites(favorites.filter((studentId: string) => studentId !== id))
@@ -27,6 +30,10 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses }: S
         else {
             setFavorites([...favorites, id])
         }
+    }
+
+    function removeStudent() {
+        setStudents(students.filter((student: any) => student.id !== id))
     }
 
     return (
@@ -40,6 +47,10 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses }: S
 
                 <button onClick={onToggleFavorite}>
                     {isFavorite ? "❤️ Favorite" : "♡ Add Favorite"}
+                </button>
+
+                <button onClick={removeStudent}>
+                    Remove Student
                 </button>
 
                 <h4>Enrolled Courses:</h4>

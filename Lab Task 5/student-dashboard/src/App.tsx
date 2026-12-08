@@ -71,7 +71,9 @@ export default function App() {
 
   useEffect(() => {
     setTimeout(() => {
-      setStudents([stu1, stu2, stu3, stu4])
+      if (students.length === 0) {
+        setStudents([stu1, stu2, stu3, stu4])
+      }
       setLoading(false)
     }, 1500)
   }, [])
