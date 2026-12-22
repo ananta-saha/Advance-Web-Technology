@@ -8,9 +8,7 @@ export default function SsrPage() {
             <h1 className="mb-4 text-3xl font-bold text-primary">
                 SSR - Server-Side Rendering
             </h1>
-
             <RenderInfo label="SSR Page" />
-
             <Suspense fallback={<p>Loading products...</p>}>
                 <SsrProducts />
             </Suspense>

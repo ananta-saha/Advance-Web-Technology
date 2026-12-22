@@ -8,7 +8,6 @@ export default async function SsrProducts() {
         const response = await axios.get<Product[]>(
             "http://localhost:4000/products"
         )
-
         products = response.data
     } catch {
         console.log("Failed to load products")
@@ -22,8 +21,7 @@ export default async function SsrProducts() {
                 {products.map((product) => (
                     <div
                         key={product.id}
-                        className="rounded-lg bg-white p-4 shadow dark:bg-gray-800"
-                    >
+                        className="rounded-lg bg-white p-4 shadow dark:bg-gray-800">
                         <h3 className="font-bold text-primary">
                             {product.name}
                         </h3>
