@@ -10,6 +10,7 @@ export default function Products() {
     const [products, setProducts] = useState<Product[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
+    const [keyword, setKeyword] = useState("")
 
     useEffect(() => {
         axios.get<Product[]>("http://localhost:4000/products")
@@ -22,6 +23,30 @@ export default function Products() {
                 setLoading(false)
             })
     }, [])
+
+
+    const searchProducts = () => {
+        if (keyword === "") {
+            axios.get<Product[]>("http://localhost:4000/products")
+                .then((response) => {
+                    setProducts(response.data)
+                })
+                .catch(() => {
+                    setError("Failed to load products")
+                })
+        } else {
+            axios.get<Product[]>(
+                "http://localhost:4000/products/search?keyword=" + keyword
+            )
+                .then((response) => {
+                    setProducts(response.data)
+                })
+                .catch(() => {
+                    setError("Failed to search products")
+                })
+        }
+    }
+
 
     const sortedProducts = [...products].sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -38,6 +63,19 @@ export default function Products() {
     return (
         <div>
             <h1>All Products</h1>
+
+            <div>
+                <input
+                    type="text"
+                    placeholder="Search product..."
+                    value={keyword}
+                    onChange={(e) => setKeyword(e.target.value)}
+                />
+                <button onClick={searchProducts}>
+                    Search
+                </button>
+            </div>
+
             {
                 products.length === 0 ? (
                     <p>No products yet</p>

@@ -1,21 +1,53 @@
-import { products } from "@/data/products"
+"use client"
+
+import { useEffect, useState } from "react"
+import axios from "axios"
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import { useParams } from "next/navigation"
+import { Product } from "@/types/product"
 
-export default async function ProductDetails({
-    params
-}: {
-    params: Promise<{ id: string }>
-}) {
+export default function ProductDetails() {
 
-    const { id } = await params
-    const product = products.find((p) => p.id === Number(id))
-    if (!product) {
-        notFound()
+    const params = useParams()
+    const id = params.id
+
+    const [product, setProduct] = useState<Product | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState("")
+
+    useEffect(() => {
+        axios.get<Product>("http://localhost:4000/products/" + id)
+            .then((response) => {
+                setProduct(response.data)
+                setLoading(false)
+            })
+            .catch((err) => {
+                if (err.response && err.response.status === 404) {
+                    setError(err.response.data.message)
+                } else {
+                    setError("Failed to load product")
+                }
+
+                setLoading(false)
+            })
+    }, [id])
+
+    if (loading) {
+        return <p>Loading...</p>
     }
+
+    if (error) {
+        return <p>{error}</p>
+    }
+
+    if (!product) {
+        return <p>Product not found</p>
+    }
+
     return (
         <div>
             <h1>Product Details</h1>
+
             <p>ID: {product.id}</p>
             <p>Name: {product.name}</p>
             <p>Description: {product.description || "No description"}</p>
