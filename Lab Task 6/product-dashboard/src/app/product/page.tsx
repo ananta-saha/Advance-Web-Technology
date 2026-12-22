@@ -1,19 +1,55 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import axios from "axios"
 import ProductCard from "@/custom_components/ProductCard"
-import { products } from "@/data/products"
+import { Product } from "@/types/product"
 
 export default function Products() {
+
+    const [products, setProducts] = useState<Product[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState("")
+
+    useEffect(() => {
+        axios.get<Product[]>("http://localhost:4000/products")
+            .then((response) => {
+                setProducts(response.data)
+                setLoading(false)
+            })
+            .catch(() => {
+                setError("Failed to load products")
+                setLoading(false)
+            })
+    }, [])
+
+    const sortedProducts = [...products].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )
+
+    if (loading) {
+        return <p>Loading...</p>
+    }
+
+    if (error) {
+        return <p>{error}</p>
+    }
+
     return (
         <div>
             <h1>All Products</h1>
             {
-                products.map((product) => (
-                    <ProductCard
-                        key={product.id}
-                        product={product}
-                    />
-                ))
+                products.length === 0 ? (
+                    <p>No products yet</p>
+                ) : (
+                    sortedProducts.map((product) => (
+                        <ProductCard
+                            key={product.id}
+                            product={product}
+                        />
+                    ))
+                )
             }
-
         </div>
     )
 }
