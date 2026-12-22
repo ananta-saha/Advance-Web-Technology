@@ -66,29 +66,18 @@ export default function Products() {
             <h1>All Products</h1>
 
             <div>
-                <Link href="/product/category/Electronics">
-                    Electronics
-                </Link>
-
-                <Link href="/product/category/Clothing">
-                    Clothing
-                </Link>
-
-                <Link href="/product/category/Books">
-                    Books
-                </Link>
+                <Link href="/product/create">Create New Product</Link>
             </div>
 
             <div>
-                <input
-                    type="text"
-                    placeholder="Search product..."
-                    value={keyword}
-                    onChange={(e) => setKeyword(e.target.value)}
-                />
-                <button onClick={searchProducts}>
-                    Search
-                </button>
+                <Link href="/product/category/Electronics">Electronics </Link>
+                <Link href="/product/category/Clothing"> Clothing </Link>
+                <Link href="/product/category/Books"> Books</Link>
+            </div>
+
+            <div>
+                <input type="text" placeholder="Search product..." value={keyword} onChange={(e) => setKeyword(e.target.value)} />
+                <button onClick={searchProducts}> Search </button>
             </div>
 
             {
