@@ -70,6 +70,9 @@ export default function ProductDetails() {
             <p>Updated At: {product.updatedAt}</p>
 
             <Link href={`/product/${product.id}/update`}>Update Price and Stock </Link>
+            <Link href={`/product/${product.id}/edit`}>
+                Edit Product
+            </Link>
             <Link href="/product">Back to Products </Link>
 
             <button onClick={toggleActive}>

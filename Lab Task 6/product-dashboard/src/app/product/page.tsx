@@ -48,6 +48,25 @@ export default function Products() {
         }
     }
 
+    const deleteProduct = (id: number) => {
+        if (confirm("Are you sure you want to delete this product?")) {
+            axios.delete("http://localhost:4000/products/" + id)
+                .then(() => {
+                    setProducts(products.filter(
+                        (product) => product.id !== id
+                    ))
+                    alert("Product deleted successfully")
+                })
+                .catch((error) => {
+                    if (error.response && error.response.status === 404) {
+                        alert("Product not found")
+                    } else {
+                        alert("Failed to delete product")
+                    }
+                })
+        }
+    }
+
 
     const sortedProducts = [...products].sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -85,10 +104,10 @@ export default function Products() {
                     <p>No products yet</p>
                 ) : (
                     sortedProducts.map((product) => (
-                        <ProductCard
-                            key={product.id}
-                            product={product}
-                        />
+                        <div key={product.id}>
+                            <ProductCard product={product} />
+                            <button onClick={() => deleteProduct(product.id)}> Delete</button>
+                        </div>
                     ))
                 )
             }
