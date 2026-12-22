@@ -44,6 +44,17 @@ export default function ProductDetails() {
         return <p>Product not found</p>
     }
 
+    const toggleActive = () => {
+
+        axios.patch("http://localhost:4000/products/" + id + "/toggle")
+            .then((response) => {
+                setProduct(response.data)
+            })
+            .catch(() => {
+                alert("Failed to update status")
+            })
+    }
+
     return (
         <div>
             <h1>Product Details</h1>
@@ -60,6 +71,10 @@ export default function ProductDetails() {
 
             <Link href={`/product/${product.id}/update`}>Update Price and Stock </Link>
             <Link href="/product">Back to Products </Link>
+
+            <button onClick={toggleActive}>
+                Toggle Active Status
+            </button>
         </div>
     )
 }
