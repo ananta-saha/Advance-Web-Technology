@@ -13,7 +13,6 @@ export default function CsrPage() {
             <RenderInfo label="CSR Page" />
 
             <CsrProducts />
-
         </div>
     )
 }

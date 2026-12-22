@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import axios from "axios"
-import RenderInfo from "@/custom_components/RenderInfo"
 import { Product } from "@/types/product"
 
 export default function CsrProducts() {
@@ -24,7 +23,7 @@ export default function CsrProducts() {
                 setProducts(response.data)
                 setFetchTime(new Date().toLocaleString())
 
-            } catch (error) {
+            } catch {
                 setError("Failed to load products")
             } finally {
                 setLoading(false)
@@ -42,8 +41,6 @@ export default function CsrProducts() {
             <h1 className="mb-4 text-3xl font-bold text-primary">
                 CSR - Client-Side Rendering
             </h1>
-
-            <RenderInfo label="CSR Page" />
 
             <h2 className="mb-3 text-xl font-bold">
                 Products
