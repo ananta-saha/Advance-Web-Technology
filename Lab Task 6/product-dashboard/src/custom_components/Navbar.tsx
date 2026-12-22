@@ -52,6 +52,10 @@ export default function Navbar() {
                         Products
                     </Link>
 
+                    <Link href="/rendering" className={linkStyle("/rendering")}>
+                        Rendering
+                    </Link>
+
                     <Link href="/about" className={linkStyle("/about")}>
                         About
                     </Link>
@@ -98,6 +102,10 @@ export default function Navbar() {
 
                     <Link href="/product" onClick={() => setMenuOpen(false)} className={linkStyle("/product")}>
                         Products
+                    </Link>
+
+                    <Link href="/rendering" onClick={() => setMenuOpen(false)} className={linkStyle("/rendering")}>
+                        Rendering
                     </Link>
 
                     <Link href="/about" onClick={() => setMenuOpen(false)} className={linkStyle("/about")}>
