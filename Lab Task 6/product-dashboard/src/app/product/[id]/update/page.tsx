@@ -9,7 +9,6 @@ export default function UpdateProduct() {
     const params = useParams()
     const id = params.id
     const router = useRouter()
-
     const handleSubmit = (data: any) => {
 
         axios.patch("http://localhost:4000/products/" + id, data)
@@ -29,7 +28,6 @@ export default function UpdateProduct() {
     return (
         <div>
             <h1>Update Product Price and Stock</h1>
-
             <PriceStockForm onSubmit={handleSubmit} />
         </div>
     )
