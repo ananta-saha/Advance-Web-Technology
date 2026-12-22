@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 import ProductCard from "@/custom_components/ProductCard"
 import { Product } from "@/types/product"
+import Link from "next/link"
 
 export default function Products() {
 
@@ -63,6 +64,20 @@ export default function Products() {
     return (
         <div>
             <h1>All Products</h1>
+
+            <div>
+                <Link href="/product/category/Electronics">
+                    Electronics
+                </Link>
+
+                <Link href="/product/category/Clothing">
+                    Clothing
+                </Link>
+
+                <Link href="/product/category/Books">
+                    Books
+                </Link>
+            </div>
 
             <div>
                 <input
