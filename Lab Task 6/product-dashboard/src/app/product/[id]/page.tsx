@@ -57,9 +57,10 @@ export default function ProductDetails() {
             <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
             <p>Created At: {product.createdAt}</p>
             <p>Updated At: {product.updatedAt}</p>
-            <Link href="/product">
-                Back to Products
-            </Link>
+
+            <Link href={`/product/${product.id}/update`}>Update Price and Stock </Link>
+
+            <Link href="/product">Back to Products </Link>
         </div>
     )
 }
